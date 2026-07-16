@@ -3,7 +3,8 @@ kind: Rollout
 metadata:
   labels:
     app: app-delivery-demo
-    rollback-version: -
+    version: NA
+    rollback-version: NA
   name: app-delivery-demo
 spec:
   replicas: 2
