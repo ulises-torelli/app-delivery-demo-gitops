@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: application-environments
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - git:
+        repoURL: https://github.com/ulises-torelli/app-delivery-demo-gitops.git
+        revision: main
+        directories:
+          - path: apps/*/*
+
+  template:
+    metadata:
+      name: >-
+        {{ printf "%s-%s"
+        (index .path.segments 1)
+        .path.basename
+        | normalize }}
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/ulises-torelli/app-delivery-demo-gitops.git
+        targetRevision: main
+        path: '{{ .path.path }}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: >-
+          {{ printf "%s-%s"
+          (index .path.segments 1)
+          .path.basename
+          | normalize }}
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
