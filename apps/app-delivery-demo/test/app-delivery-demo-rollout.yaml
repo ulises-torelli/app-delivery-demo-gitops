@@ -1,6 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
+  namespace: test
   labels:
     app: app-delivery-demo
     version: NA

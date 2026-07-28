@@ -34,11 +34,7 @@ spec:
 
       destination:
         server: https://kubernetes.default.svc
-        namespace: >-
-          {{ printf "%s-%s"
-          (index .path.segments 1)
-          .path.basename
-          | normalize }}
+        namespace: '{{ .path.basename }}'
 
       syncPolicy:
         automated:
